@@ -31,6 +31,14 @@ def _get_sdk_client(
     headers: Optional[str] = None,
     verify: Union[bool, str] = True,
 ) -> JobSubmissionClient:
+    if ray_constants.RAY_JOB_GLOBAL_HOOK in os.environ:
+        # Submit all args as **kwargs
+        load_class(os.environ[ray_constants.RAY_JOB_GLOBAL_HOOK])(
+            address=address,
+            create_cluster_if_needed=create_cluster_if_needed,
+            headers=headers,
+            verify=verify
+        )
     client = JobSubmissionClient(
         address,
         create_cluster_if_needed,

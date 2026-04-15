@@ -143,6 +143,9 @@ RAY_START_HOOK = "RAY_START_HOOK"
 # Hook that is invoked on `ray job submit`. It will be given all the same args as the
 # job.cli.submit() function gets, passed as kwargs to this function.
 RAY_JOB_SUBMIT_HOOK = "RAY_JOB_SUBMIT_HOOK"
+# Hook that is invoked on `job.cli._get_sdk_client`. It will be given all the
+# same args as _get_sdk_client.
+RAY_JOB_GLOBAL_HOOK = "RAY_JOB_GLOBAL_HOOK"
 # Headers to pass when using the Job CLI. It will be given to
 # instantiate a Job SubmissionClient.
 RAY_JOB_HEADERS = "RAY_JOB_HEADERS"
